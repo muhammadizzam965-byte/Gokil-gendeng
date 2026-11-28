@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IZZAM GARAGE // Portofolio Teknik Sepeda Motor - SMKN 10 Semarang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Chakra Petch"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b0d10',
+            carbon: '#13171d',
+            steel: '#1d232c',
+            amberforge: '#f59e0b',
+            racingred: '#ef4444',
+            blueprint: '#0ea5e9',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-primary: #0b0d10;
+      --bg-card: #13171d;
+      --bg-elevated: #1c222b;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.28);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --grid-line: rgba(255, 255, 255, 0.03);
+    }
+
+    body.theme-blueprint {
+      --bg-primary: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-elevated: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-glow: rgba(2, 132, 199, 0.2);
+      --border-color: rgba(15, 23, 42, 0.12);
+      --grid-line: rgba(2, 132, 199, 0.06);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      background-image: 
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .garage-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      transform-style: preserve-3d;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .garage-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--accent-glow), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .garage-card:hover::before {
+      opacity: 1;
+    }
+
+    .garage-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    .tactile-btn {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+      user-select: none;
+    }
+    .tactile-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Touch Spark Particle */
+    .spark-dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: sparkFly 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkFly {
+      0% {
+        transform: translate(0, 0) scale(1.2);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) scale(0);
+        opacity: 0;
+      }
+    }
+
+    /* MIL Blink LED */
+    @keyframes milFlash {
+      0%, 100% { opacity: 0.18; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 18px #f59e0b; }
+    }
+    .mil-active {
+      animation: milFlash 0.35s ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-500 selection:text-black">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-50 backdrop-blur-md border-b border-white/10" style="background: rgba(11, 13, 16, 0.85);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#beranda" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-amber-500 text-black flex items-center justify-center font-display font-bold text-lg shadow-lg shadow-amber-500/20 group-hover:rotate-12 transition-transform">
+          IZ
+        </div>
+        <div>
+          <div class="font-display font-bold text-base tracking-wider text-white leading-none">IZZAM<span class="text-amber-500">.TSM</span></div>
+          <div class="font-mono text-[10px] text-gray-400 tracking-widest">SMKN 10 SEMARANG</div>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10 text-xs font-medium">
+        <a href="#beranda" class="nav-pill px-3 py-1.5 rounded-lg text-gray-200 hover:bg-white/10 transition">Beranda</a>
+        <a href="#dyno" class="nav-pill px-3 py-1.5 rounded-lg text-gray-200 hover:bg-white/10 transition">Dyno & Gas</a>
+        <a href="#rak-kunci" class="nav-pill px-3 py-1.5 rounded-lg text-gray-200 hover:bg-white/10 transition">Rak Kunci</a>
+        <a href="#buku-saku" class="nav-pill px-3 py-1.5 rounded-lg text-gray-200 hover:bg-white/10 transition">Buku Saku</a>
+        <a href="#jobsheet" class="nav-pill px-3 py-1.5 rounded-lg text-gray-200 hover:bg-white/10 transition">Jobsheet</a>
+        <a href="#booking" class="nav-pill px-3 py-1.5 rounded-lg text-gray-200 hover:bg-white/10 transition">Konsultasi</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button id="btnSoundToggle" onclick="toggleAudio()" class="tactile-btn px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-gray-200 flex items-center gap-1.5" title="Suara Efek Bengkel">
+          <span id="soundIcon">🔊</span> <span class="hidden sm:inline" id="soundLabel">SFX ON</span>
+        </button>
+
+        <button id="btnThemeToggle" onclick="toggleTheme()" class="tactile-btn px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-gray-200 flex items-center gap-1.5" title="Ganti Mode Bengkel / Blueprint">
+          <span id="themeIcon">🌗</span> <span class="hidden sm:inline" id="themeLabel">Mode</span>
+        </button>
+
+        <button id="btnSecurityModal" onclick="openPinModal()" class="tactile-btn px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-mono text-amber-400 flex items-center gap-1.5">
+          <span id="lockBadge">🔒</span> <span id="lockText">Akses Publik</span>
+        </button>
+
+        <button onclick="toggleMobileMenu()" class="lg:hidden tactile-btn p-2 rounded-lg bg-white/5 border border-white/10 text-white">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-[#11151b] px-4 py-3 space-y-1.5">
+      <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-200 hover:bg-white/5">🏠 Beranda Profil</a>
+      <a href="#dyno" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-200 hover:bg-white/5">🏍️ Cockpit & Dyno Test</a>
+      <a href="#rak-kunci" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-200 hover:bg-white/5">🔧 Rak Kunci Virtual</a>
+      <a href="#buku-saku" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-200 hover:bg-white/5">📐 Buku Saku & Kalkulator</a>
+      <a href="#jobsheet" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-200 hover:bg-white/5">📋 Praktek & Jobsheet</a>
+      <a href="#booking" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-200 hover:bg-white/5">📩 Tiket Konsultasi Motor</a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+    <!-- 1. HERO SECTION -->
+    <section id="beranda" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          SISWA AKTIF • KELAS 10 TEKNIK SEPEDA MOTOR
+        </div>
+
+        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08]">
+          HALO, SAYA <span class="text-amber-500">IZZAM</span>.<br/>
+          CALON MEKANIK HANDAL DARI <span class="underline decoration-amber-500/60 decoration-4 underline-offset-4">SMKN 10 SEMARANG</span>.
+        </h1>
+
+        <p class="text-base sm:text-lg opacity-80 max-w-2xl leading-relaxed">
+          Umur 16 tahun, keseharian berkutat dengan kunci pas, feeler gauge, CVT matic, hingga sistem injeksi PGM-FI. Website ini saya bangun sebagai garasi digital untuk menyimpan catatan praktek, hitung-hitungan mesin, dan portofolio bengkel.
+        </p>
+
+        <!-- Quick Action Buttons -->
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#dyno" class="tactile-btn px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-display font-bold text-sm tracking-wide shadow-lg shadow-amber-500/20 flex items-center gap-2">
+            ⚡ TEST BLAYER MESIN
+          </a>
+          <a href="#buku-saku" class="tactile-btn px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-display font-semibold text-sm tracking-wide flex items-center gap-2">
+            🧮 HITUNG SPEK & ROLLER
+          </a>
+          <button onclick="sharePortfolioLink()" class="tactile-btn px-5 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-bold flex items-center gap-2">
+            🔗 SALIN LINK PORTOFOLIO
+          </button>
+        </div>
+
+        <!-- Spec Stats Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+          <div class="garage-card p-3.5 rounded-xl">
+            <div class="font-mono text-[11px] opacity-60">NAMA LENGKAP</div>
+            <div class="font-display font-bold text-lg text-amber-500">IZZAM</div>
+          </div>
+          <div class="garage-card p-3.5 rounded-xl">
+            <div class="font-mono text-[11px] opacity-60">USIA / KELAS</div>
+            <div class="font-display font-bold text-lg">16 Thn / X TSM</div>
+          </div>
+          <div class="garage-card p-3.5 rounded-xl">
+            <div class="font-mono text-[11px] opacity-60">SEKOLAH</div>
+            <div class="font-display font-bold text-lg">SMKN 10 SMG</div>
+          </div>
+          <div class="garage-card p-3.5 rounded-xl">
+            <div class="font-mono text-[11px] opacity-60">FOKUS UTAMA</div>
+            <div class="font-display font-bold text-lg text-emerald-400">Tune-Up & EFI</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ID Card Mekanik Interaktif -->
+      <div class="lg:col-span-5">
+        <div class="garage-card p-6 sm:p-7 rounded-2xl border-2 border-amber-500/30 shadow-2xl">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+            <div>
+              <span class="font-mono text-[10px] tracking-widest uppercase px-2 py-0.5 rounded bg-amber-500 text-black font-bold">MECHANIC PASS</span>
+              <h2 class="font-display font-bold text-xl mt-1.5">KARTU TANDA BENGKEL</h2>
+            </div>
+            <div class="text-right font-mono text-xs opacity-70">
+              <div>ID: #TSM-10-16</div>
+              <div class="text-emerald-400">● VERIFIED</div>
+            </div>
+          </div>
+
+          <div class="space-y-3.5 text-sm">
+            <div class="flex justify-between py-1.5 border-b border-white/5">
+              <span class="opacity-65 font-mono text-xs">JURUSAN</span>
+              <span class="font-semibold">Teknik Sepeda Motor (TSM)</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-white/5">
+              <span class="opacity-65 font-mono text-xs">INSTANSI</span>
+              <span class="font-semibold">SMK Negeri 10 Semarang</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-white/5">
+              <span class="opacity-65 font-mono text-xs">DOMISILI</span>
+              <span class="font-semibold">Semarang, Jawa Tengah</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-white/5">
+              <span class="opacity-65 font-mono text-xs">KEAHLIAN DASAR</span>
+              <span class="font-semibold text-amber-400">Servis Berkala, CVT, Kelistrikan</span>
+            </div>
+          </div>
+
+          <!-- Skill Progress Bars -->
+          <div class="mt-6 space-y-3">
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1">
+                <span>Tune-Up & Setel Klep</span>
+                <span class="text-amber-400">88%</span>
+              </div>
+              <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full bg-amber-500 rounded-full" style="width: 88%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1">
+                <span>Perawatan CVT & Transmisi</span>
+                <span class="text-emerald-400">92%</span>
+              </div>
+              <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full bg-emerald-500 rounded-full" style="width: 92%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1">
+                <span>Pembacaan Alat Ukur (Sigmat & Multitester)</span>
+                <span class="text-sky-400">85%</span>
+              </div>
+              <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full bg-sky-500 rounded-full" style="width: 85%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+            <span class="font-mono text-[11px] opacity-60">Sentuh kartu untuk efek 3D</span>
+            <button onclick="openPinModal()" class="tactile-btn text-xs font-mono px-3 py-1.5 rounded-lg bg-white/10 hover:bg-amber-500 hover:text-black transition">
+              Buka Catatan Rahasia →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COCKPIT & DYNO TEST INTERAKTIF -->
+    <section id="dyno" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs text-amber-500 tracking-widest">// SIMULATOR BENGKEL</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl">COCKPIT & DYNO TEST BENCH</h2>
+        </div>
+        <p class="text-xs sm:text-sm opacity-70">Putar kontak ke ON, tekan Starter, lalu tahan tombol Gas buat dengar suara mesin!</p>
+      </div>
+
+      <div class="garage-card p-6 sm:p-8 rounded-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Tachometer Visual -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-mono text-xs opacity-60">ENGINE TACHOMETER</div>
+                <div class="font-display font-bold text-4xl sm:text-5xl tracking-tight text-amber-500">
+                  <span id="rpmDisplay">0</span> <span class="text-base font-mono text-gray-400">RPM</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <span id="engineStatusBadge" class="px-3 py-1 rounded-full font-mono text-xs bg-red-500/20 text-red-400 border border-red-500/30">
+                  KONTAK OFF
+                </span>
+                <div class="font-mono text-xs opacity-60 mt-1.5">Suhu Oli: <span id="oilTemp">32</span>°C</div>
+              </div>
+            </div>
+
+            <!-- Shift Light Bar -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between font-mono text-[10px] opacity-60">
+                <span>IDLE 1.4K</span>
+                <span>TORQUE 6K</span>
+                <span>POWER 9K</span>
+                <span class="text-red-400">LIMITER 12K</span>
+              </div>
+              <div id="rpmBarContainer" class="grid grid-cols-12 gap-1.5 h-6 p-1 rounded-lg bg-black/50 border border-white/10">
+                <!-- 12 LED segments generated by JS -->
+              </div>
+            </div>
+
+            <!-- Exhaust Mode Switcher -->
+            <div class="flex flex-wrap items-center gap-2 pt-2">
+              <span class="font-mono text-xs opacity-70 mr-1">Setelan Knalpot:</span>
+              <button id="btnExhaustStd" onclick="setExhaust('std')" class="tactile-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-amber-500 text-black font-bold">
+                Standar Pabrik
+              </button>
+              <button id="btnExhaustRace" onclick="setExhaust('race')" class="tactile-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-white/10 text-gray-300">
+                Racing / Bobokan Adem
+              </button>
+            </div>
+          </div>
+
+          <!-- Control Switches -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <button id="btnIgnition" onclick="toggleIgnition()" class="tactile-btn p-5 rounded-2xl bg-white/5 hover:bg-white/10 border-2 border-white/15 flex flex-col items-center justify-center gap-2 text-center">
+              <span class="text-3xl">🔑</span>
+              <span class="font-display font-bold text-sm">1. KONTAK</span>
+              <span id="ignitionLabel" class="font-mono text-xs text-red-400">POSISI OFF</span>
+            </button>
+
+            <button id="btnStarter" onclick="startEngine()" class="tactile-btn p-5 rounded-2xl bg-white/5 hover:bg-white/10 border-2 border-white/15 flex flex-col items-center justify-center gap-2 text-center">
+              <span class="text-3xl">⚡</span>
+              <span class="font-display font-bold text-sm">2. STARTER</span>
+              <span class="font-mono text-xs opacity-70">TEKAN HIDUPKAN</span>
+            </button>
+
+            <button id="btnThrottle"
+              onmousedown="startRev()" onmouseup="stopRev()" onmouseleave="stopRev()"
+              ontouchstart="startRev(event)" ontouchend="stopRev()"
+              class="tactile-btn p-5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border-2 border-amber-500 flex flex-col items-center justify-center gap-2 text-center cursor-pointer">
+              <span class="text-3xl">🔥</span>
+              <span class="font-display font-bold text-sm text-amber-400">3. BLAYER GAS</span>
+              <span class="font-mono text-xs text-amber-300">TAHAN TOMBOL INI</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RAK KUNCI VIRTUAL (PERKAKAS ANAK BENGKEL) -->
+    <section id="rak-kunci" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs text-amber-500 tracking-widest">// TOOLBOX & EQUIPMENT</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl">RAK KUNCI VIRTUAL BENGKEL</h2>
+        </div>
+        <p class="text-xs sm:text-sm opacity-70">Klik perkakas di bawah untuk cek fungsi & ukuran standar motor Jepang.</p>
+      </div>
+
+      <div id="toolsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Tool Detail Inspector Box -->
+      <div id="toolInspector" class="garage-card p-5 rounded-2xl border-l-4 border-amber-500 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div class="font-mono text-xs text-amber-400" id="toolSpecTag">PILIH ALAT DI ATAS</div>
+          <h3 class="font-display font-bold text-lg" id="toolTitle">Kunci T (8mm, 10mm, 12mm, 14mm)</h3>
+          <p class="text-sm opacity-80 mt-1" id="toolDesc">Kunci wajib anak bengkel untuk bongkar baut cover CVT, blok mesin, dan baut bodi dengan cepat tanpa merusak kepala baut.</p>
+        </div>
+        <div class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 font-mono text-xs shrink-0" id="toolTorque">
+          Torsi Umum: 10 - 25 Nm
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BUKU SAKU & KALKULATOR ANAK BENGKEL -->
+    <section id="buku-saku" class="space-y-5">
+      <div>
+        <span class="font-mono text-xs text-amber-500 tracking-widest">// WORKSHOP CALCULATOR</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl">BUKU SAKU & KALKULATOR MESIN</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Kalkulator 1: Volume Silinder (CC) -->
+        <div class="garage-card p-6 rounded-2xl space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-lg text-amber-500">1. Hitung CC & Kompresi</h3>
+            <span class="font-mono text-xs px-2 py-0.5 rounded bg-white/10">4-TAK</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block font-mono opacity-70 mb-1">Diameter Piston (mm)</label>
+              <input id="inpBore" type="number" step="0.1" value="52.4" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 font-mono focus:border-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block font-mono opacity-70 mb-1">Langkah / Stroke (mm)</label>
+              <input id="inpStroke" type="number" step="0.1" value="57.9" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 font-mono focus:border-amber-500 outline-none">
+            </div>
+            <div class="col-span-2">
+              <label class="block font-mono opacity-70 mb-1">Volume Ruang Bakar / Buret (cc)</label>
+              <input id="inpChamber" type="number" step="0.1" value="13.5" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 font-mono focus:border-amber-500 outline-none">
+            </div>
+          </div>
+          <button onclick="calcEngineCC()" class="tactile-btn w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-display font-bold text-sm">
+            HITUNG KAPASITAS MESIN
+          </button>
+          <div id="ccResult" class="p-3.5 rounded-xl bg-black/40 border border-white/10 font-mono text-xs space-y-1">
+            <div>Kapasitas: <strong class="text-amber-400">124.87 cc</strong></div>
+            <div>Rasio Kompresi: <strong class="text-emerald-400">10.25 : 1</strong> (Pertamax RON 92)</div>
+          </div>
+        </div>
+
+        <!-- Kalkulator 2: Racikan Roller CVT Silang -->
+        <div class="garage-card p-6 rounded-2xl space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-lg text-emerald-400">2. Racikan Roller CVT (3+3)</h3>
+            <span class="font-mono text-xs px-2 py-0.5 rounded bg-white/10">MATIC</span>
+          </div>
+          <p class="text-xs opacity-75">Hitung berat rata-rata saat pakai metode silang 3 butir roller ringan + 3 butir roller berat.</p>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block font-mono opacity-70 mb-1">3 Roller A (gram)</label>
+              <input id="inpRollerA" type="number" step="0.5" value="10" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 font-mono focus:border-emerald-500 outline-none">
+            </div>
+            <div>
+              <label class="block font-mono opacity-70 mb-1">3 Roller B (gram)</label>
+              <input id="inpRollerB" type="number" step="0.5" value="12" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 font-mono focus:border-emerald-500 outline-none">
+            </div>
+          </div>
+          <button onclick="calcRollerCVT()" class="tactile-btn w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-display font-bold text-sm">
+            CEK KARAKTER TARIKAN
+          </button>
+          <div id="rollerResult" class="p-3.5 rounded-xl bg-black/40 border border-white/10 font-mono text-xs space-y-1">
+            <div>Total Berat: <strong>66 gram</strong> (Rata-rata <strong>11.0g</strong>)</div>
+            <div class="text-emerald-400">Karakter: Akselerasi bawah responsif, nafas atas tetap isi.</div>
+          </div>
+        </div>
+
+        <!-- Simulator 3: Pembaca Kode Kedipan MIL Injeksi -->
+        <div class="garage-card p-6 rounded-2xl space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-lg text-sky-400">3. Cek Kedipan MIL (EFI)</h3>
+            <span class="font-mono text-xs px-2 py-0.5 rounded bg-white/10">PGM-FI</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-black/40 border border-white/10">
+            <div id="milLamp" class="w-6 h-6 rounded-full bg-amber-500 opacity-20 shrink-0"></div>
+            <div class="font-mono text-xs" id="milStatusText">Pilih kode sensor untuk simulasi kedipan lampu indikator.</div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="simulateMIL(7)" class="tactile-btn py-2 rounded-lg bg-white/5 hover:bg-sky-500/20 border border-white/10 font-mono text-xs">Kode 7 (EOT)</button>
+            <button onclick="simulateMIL(8)" class="tactile-btn py-2 rounded-lg bg-white/5 hover:bg-sky-500/20 border border-white/10 font-mono text-xs">Kode 8 (TP)</button>
+            <button onclick="simulateMIL(12)" class="tactile-btn py-2 rounded-lg bg-white/5 hover:bg-sky-500/20 border border-white/10 font-mono text-xs">Kode 12 (INJ)</button>
+            <button onclick="simulateMIL(21)" class="tactile-btn py-2 rounded-lg bg-white/5 hover:bg-sky-500/20 border border-white/10 font-mono text-xs">Kode 21 (O2)</button>
+            <button onclick="simulateMIL(29)" class="tactile-btn py-2 rounded-lg bg-white/5 hover:bg-sky-500/20 border border-white/10 font-mono text-xs">Kode 29 (IACV)</button>
+            <button onclick="simulateMIL(52)" class="tactile-btn py-2 rounded-lg bg-white/5 hover:bg-sky-500/20 border border-white/10 font-mono text-xs">Kode 52 (CKP)</button>
+          </div>
+          <div id="milDiagnosa" class="text-xs opacity-80 leading-relaxed">
+            *1 kedipan panjang = 10, 1 kedipan pendek = 1.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. JOBSHEET & PRAKTEK BENGKEL SMKN 10 SEMARANG -->
+    <section id="jobsheet" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="font-mono text-xs text-amber-500 tracking-widest">// PORTFOLIO PRAKTEK</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl">CATATAN PRAKTEK & JOBSHEET</h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterJobs('all', this)" class="job-filter-btn tactile-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-amber-500 text-black font-bold">Semua</button>
+          <button onclick="filterJobs('mesin', this)" class="job-filter-btn tactile-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-white/10">Mesin & Klep</button>
+          <button onclick="filterJobs('cvt', this)" class="job-filter-btn tactile-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-white/10">CVT & Rangka</button>
+          <button onclick="filterJobs('listrik', this)" class="job-filter-btn tactile-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-white/10">Kelistrikan & EFI</button>
+        </div>
+      </div>
+
+      <div id="jobsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 6. FORM KONSULTASI MOTOR & KEAMANAN ANTI-SPAM -->
+    <section id="booking" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="font-mono text-xs text-amber-500 tracking-widest">// PUBLIC GARAGE DESK</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl">TANYA KELUHAN MOTOR / DISKUSI OTOMOTIF</h2>
+        <p class="text-sm opacity-80 leading-relaxed">
+          Punya kendala motor gredek, brebet, atau mau diskusi soal jurusan TSM di SMKN 10 Semarang? Kirim pesan lewat tiket bengkel di samping.
+        </p>
+
+        <div class="garage-card p-4 rounded-xl space-y-2 text-xs font-mono">
+          <div class="text-emerald-400 font-bold">🛡️ PROTEKSI KEAMANAN AKTIF:</div>
+          <ul class="space-y-1 opacity-80 list-disc pl-4">
+            <li>Sanitasi input anti-script (XSS Guard)</li>
+            <li>Verifikasi pertanyaan otomotif (Human Check)</li>
+            <li>Cooldown anti-spam 15 detik per pengiriman</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <form id="ticketForm" onsubmit="submitGarageTicket(event)" class="garage-card p-6 sm:p-7 rounded-2xl space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-mono text-xs opacity-75 mb-1">Nama Pengirim *</label>
+              <input id="senderName" type="text" required maxlength="40" placeholder="Contoh: Raka / Teman Sekelas" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm focus:border-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block font-mono text-xs opacity-75 mb-1">Tipe Motor *</label>
+              <input id="bikeType" type="text" required maxlength="40" placeholder="Contoh: Beat ESP / Vario 125 / Supra" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm focus:border-amber-500 outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-mono text-xs opacity-75 mb-1">Keluhan / Pesan *</label>
+            <textarea id="bikeIssue" rows="3" required maxlength="250" placeholder="Ceritakan gejala motor (misal: tarikan awal getar atau lampu MIL berkedip)..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm focus:border-amber-500 outline-none"></textarea>
+          </div>
+
+          <!-- Security Captcha Otomotif -->
+          <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-xs font-mono">
+              <span class="text-amber-400 font-bold">VERIFIKASI BENGKEL:</span><br/>
+              <span id="captchaQuestion">Berapa jumlah langkah kerja pada mesin 4-Tak?</span>
+            </div>
+            <input id="captchaAnswer" type="number" required placeholder="Jawab angka" class="w-full sm:w-32 px-3 py-2 rounded-lg bg-black/50 border border-white/20 font-mono text-sm text-center focus:border-amber-500 outline-none">
+          </div>
+
+          <button type="submit" id="btnSubmitTicket" class="tactile-btn w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-display font-bold text-sm tracking-wide">
+            KIRIM TIKET KONSULTASI
+          </button>
+
+          <div id="ticketFeedback" class="hidden p-3 rounded-xl font-mono text-xs"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 mt-16 py-8 text-center text-xs font-mono opacity-70">
+    <div class="max-w-7xl mx-auto px-4 space-y-2">
+      <div>DIBUAT OLEH <strong class="text-amber-500">IZZAM</strong> • 16 TAHUN • KELAS 10 TEKNIK SEPEDA MOTOR</div>
+      <div>SMK NEGERI 10 SEMARANG • JAWA TENGAH</div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: SECURITY PIN GARASI -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="garage-card max-w-md w-full p-6 rounded-2xl border border-amber-500/40 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-xl text-amber-500">🔐 KEAMANAN GARASI IZZAM</h3>
+        <button onclick="closePinModal()" class="text-gray-400 hover:text-white text-lg">✕</button>
+      </div>
+      <p class="text-xs opacity-80 leading-relaxed">
+        Website ini bisa diakses publik. Masukkan <strong>PIN Mekanik (1010)</strong> untuk membuka catatan setting rahasia & log praktek pribadi Izzam.
+      </p>
+      <input id="pinInput" type="password" maxlength="6" placeholder="Masukkan PIN (Default: 1010)" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/20 font-mono text-center text-lg tracking-widest focus:border-amber-500 outline-none">
+      <div id="pinError" class="hidden text-xs font-mono text-red-400">PIN salah! Coba masukkan 1010.</div>
+      <div id="secretGarageNote" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs space-y-1.5">
+        <div class="font-mono font-bold text-emerald-400">✓ MODE MEKANIK TERBUKA!</div>
+        <p>Catatan Setting Pribadi Izzam: Celah klep standar bebek/matic rata-rata 0.10mm (IN) & 0.12mm (EX) saat mesin dingin. Selalu cek kekencangan mur puli depan pakai kunci momen!</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="verifyPin()" class="tactile-btn flex-1 py-2.5 rounded-xl bg-amber-500 text-black font-display font-bold text-sm">BUKA AKSES</button>
+        <button onclick="closePinModal()" class="tactile-btn px-4 py-2.5 rounded-xl bg-white/10 text-xs font-mono">TUTUP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: DETAIL JOBSHEET -->
+  <div id="jobModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="garage-card max-w-lg w-full p-6 rounded-2xl border border-amber-500/40 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <span id="modalJobCode" class="font-mono text-xs text-amber-400">JOBSHEET #01</span>
+        <button onclick="closeJobModal()" class="text-gray-400 hover:text-white text-lg">✕</button>
+      </div>
+      <h3 id="modalJobTitle" class="font-display font-bold text-xl">Judul Jobsheet</h3>
+      <p id="modalJobSummary" class="text-sm opacity-80 leading-relaxed"></p>
+      <div class="p-4 rounded-xl bg-black/40 border border-white/10 space-y-2">
+        <div class="font-mono text-xs text-amber-400 font-bold">LANGKAH KERJA & SOP BENGKEL:</div>
+        <ul id="modalJobSteps" class="text-xs space-y-1.5 list-disc pl-4 opacity-90"></ul>
+      </div>
+      <div class="flex justify-end">
+        <button onclick="closeJobModal()" class="tactile-btn px-5 py-2 rounded-xl bg-amber-500 text-black font-display font-bold text-xs">SELESAI BACA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-emerald-500 text-black font-mono text-xs font-bold shadow-2xl"></div>
+
+  <script>
+    // ==========================================
+    // 1. AUDIO SYNTHESIZER (WEB AUDIO API)
+    // ==========================================
+    let audioCtx = null;
+    let sfxEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playClickSound() {
+      if (!sfxEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.045);
+      } catch (e) {}
+    }
+
+    function toggleAudio() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById('soundIcon').textContent = sfxEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = sfxEnabled ? 'SFX ON' : 'MUTED';
+      if (sfxEnabled) playClickSound();
+    }
+
+    // ==========================================
+    // 2. TOUCH SPARK & 3D CARD TILT ANIMATIONS
+    // ==========================================
+    document.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button') || e.target.closest('a')) {
+        playClickSound();
+        if (navigator.vibrate) navigator.vibrate(12);
+      }
+      // Spawn metallic sparks on tap/click
+      const colors = ['#f59e0b', '#fbbf24', '#38bdf8', '#ffffff'];
+      for (let i = 0; i < 6; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'spark-dot';
+        spark.style.left = e.clientX + 'px';
+        spark.style.top = e.clientY + 'px';
+        spark.style.backgroundColor = colors[i % colors.length];
+        const angle = (Math.PI * 2 * i) / 6 + Math.random() * 0.5;
+        const dist = 22 + Math.random() * 24;
+        spark.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        spark.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 550);
+      }
+    });
+
+    // 3D Tilt & Spotlight Hover on Garage Cards
+    document.querySelectorAll('.garage-card').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+        const rotateX = ((y / rect.height) - 0.5) * -5;
+        const rotateY = ((x / rect.width) - 0.5) * 5;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+      });
+    });
+
+    // ==========================================
+    // 3. THEME & NAVIGATION
+    // ==========================================
+    function toggleTheme() {
+      document.body.classList.toggle('theme-blueprint');
+      const isBlueprint = document.body.classList.contains('theme-blueprint');
+      document.getElementById('themeLabel').textContent = isBlueprint ? 'Blueprint' : 'Dark';
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    function sharePortfolioLink() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          showToast('✓ Link portofolio Izzam berhasil disalin!');
+        }).catch(() => {
+          showToast('✓ Siap dibagikan! Salin URL dari browser kamu.');
+        });
+      } else {
+        showToast('✓ Salin link halaman ini untuk dibagikan!');
+      }
+    }
+
+    // ==========================================
+    // 4. DYNO & ENGINE SOUND SIMULATOR
+    // ==========================================
+    let ignitionOn = false;
+    let engineRunning = false;
+    let isRevving = false;
+    let currentRpm = 0;
+    let exhaustType = 'std';
+    let engineOsc = null;
+    let engineGain = null;
+
+    // Build 12 LED segments
+    const rpmBarContainer = document.getElementById('rpmBarContainer');
+    for (let i = 0; i < 12; i++) {
+      const seg = document.createElement('div');
+      seg.className = 'rounded bg-white/10 transition-colors duration-75';
+      seg.id = `led-${i}`;
+      rpmBarContainer.appendChild(seg);
+    }
+
+    function setExhaust(type) {
+      exhaustType = type;
+      document.getElementById('btnExhaustStd').className = type === 'std'
+        ? 'tactile-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-amber-500 text-black font-bold'
+        : 'tactile-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-white/10 text-gray-300';
+      document.getElementById('btnExhaustRace').className = type === 'race'
+        ? 'tactile-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-red-500 text-white font-bold'
+        : 'tactile-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-white/10 text-gray-300';
+      if (engineOsc) {
+        engineOsc.type = type === 'race' ? 'sawtooth' : 'triangle';
+      }
+    }
+
+    function toggleIgnition() {
+      ignitionOn = !ignitionOn;
+      const badge = document.getElementById('engineStatusBadge');
+      const label = document.getElementById('ignitionLabel');
+      if (ignitionOn) {
+        label.textContent = 'POSISI ON';
+        label.className = 'font-mono text-xs text-emerald-400 font-bold';
+        badge.textContent = 'SIAP STARTER';
+        badge.className = 'px-3 py-1 rounded-full font-mono text-xs bg-amber-500/20 text-amber-400 border border-amber-500/30';
+      } else {
+        engineRunning = false;
+        isRevving = false;
+        currentRpm = 0;
+        stopEngineSound();
+        label.textContent = 'POSISI OFF';
+        label.className = 'font-mono text-xs text-red-400';
+        badge.textContent = 'KONTAK OFF';
+        badge.className = 'px-3 py-1 rounded-full font-mono text-xs bg-red-500/20 text-red-400 border border-red-500/30';
+      }
+    }
+
+    function startEngine() {
+      if (!ignitionOn) {
+        showToast('⚠️ Putar Kunci Kontak ke ON dulu!');
+        return;
+      }
+      if (!engineRunning) {
+        engineRunning = true;
+        currentRpm = 1450;
+        const badge = document.getElementById('engineStatusBadge');
+        badge.textContent = 'MESIN HIDUP (IDLE)';
+        badge.className = 'px-3 py-1 rounded-full font-mono text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+        startEngineSound();
+      }
+    }
+
+    function startRev(e) {
+      if (e) e.preventDefault();
+      if (!engineRunning) {
+        showToast('⚠️ Hidupkan mesin pakai tombol Starter dulu!');
+        return;
+      }
+      isRevving = true;
+    }
+
+    function stopRev() {
+      isRevving = false;
+    }
+
+    function startEngineSound() {
+      if (!sfxEnabled) return;
+      try {
+        initAudio();
+        stopEngineSound();
+        engineOsc = audioCtx.createOscillator();
+        engineGain = audioCtx.createGain();
+        engineOsc.type = exhaustType === 'race' ? 'sawtooth' : 'triangle';
+        engineOsc.frequency.value = 42;
+        engineGain.gain.value = 0.06;
+        engineOsc.connect(engineGain);
+        engineGain.connect(audioCtx.destination);
+        engineOsc.start();
+      } catch (e) {}
+    }
+
+    function stopEngineSound() {
+      if (engineOsc) {
+        try { engineOsc.stop(); } catch (e) {}
+        engineOsc = null;
+      }
+    }
+
+    // RPM Loop
+    setInterval(() => {
+      if (engineRunning) {
+        if (isRevving) {
+          currentRpm = Math.min(11800, currentRpm + 580);
+          if (currentRpm > 11300) currentRpm -= 450; // Limiter bounce
+        } else {
+          const idleTarget = 1450 + Math.floor(Math.random() * 60 - 30);
+          currentRpm += (idleTarget - currentRpm) * 0.18;
+        }
+      } else {
+        currentRpm = Math.max(0, currentRpm - 600);
+      }
+
+      const displayRpm = Math.round(currentRpm);
+      document.getElementById('rpmDisplay').textContent = displayRpm.toLocaleString('id-ID');
+      document.getElementById('oilTemp').textContent = engineRunning ? Math.min(92, 32 + Math.floor(displayRpm / 210)) : 32;
+
+      if (engineOsc && sfxEnabled) {
+        engineOsc.frequency.setTargetAtTime(32 + (displayRpm / 75), audioCtx.currentTime, 0.04);
+      }
+
+      const activeLeds = Math.round((displayRpm / 11500) * 12);
+      for (let i = 0; i < 12; i++) {
+        const led = document.getElementById(`led-${i}`);
+        if (i < activeLeds) {
+          if (i >= 9) led.className = 'rounded bg-red-500 shadow-sm shadow-red-500';
+          else if (i >= 6) led.className = 'rounded bg-amber-400';
+          else led.className = 'rounded bg-emerald-400';
+        } else {
+          led.className = 'rounded bg-white/10';
+        }
+      }
+    }, 50);
+
+    // ==========================================
+    // 5. RAK KUNCI VIRTUAL DATA
+    // ==========================================
+    const garageTools = [
+      { icon: '🔩', name: 'Kunci T (8-14mm)', tag: 'HAND TOOLS', torque: '10 - 25 Nm', desc: 'Kunci wajib untuk bongkar cover CVT, baut bak mesin, dan baut bodi dengan cepat tanpa merusak kepala baut.' },
+      { icon: '📏', name: 'Feeler Gauge', tag: 'PRECISION TOOL', torque: '0.05 - 1.00 mm', desc: 'Alat ukur celah klep (IN/EX) saat tune-up agar suara mesin halus dan kompresi tidak bocor.' },
+      { icon: '📐', name: 'Jangka Sorong (Sigmat)', tag: 'MEASURING', torque: 'Ketelitian 0.02mm', desc: 'Mengukur diameter piston, ketebalan kampas rem, hingga keausan roller dan v-belt CVT.' },
+      { icon: '🔧', name: 'Kunci Momen (Torque)', tag: 'CALIBRATION', torque: '10 - 110 Nm', desc: 'Mengencangkan mur as roda, mur puli depan/belakang, dan baut head silinder sesuai standar buku pedoman.' },
+      { icon: '⚡', name: 'Digital Multitester', tag: 'ELECTRICAL', torque: 'DCV / Ohm', desc: 'Mengecek tegangan aki (12.4V+), kiprok pengisian, tahanan spul, dan jalur sensor injeksi.' },
+      { icon: '⚙️', name: 'Tracker CVT / Flywheel', tag: 'SPECIAL TOOLS', torque: 'Universal', desc: 'Penahan rumah roller dan mangkok ganda agar tidak ikut berputar saat membuka mur dengan kunci sok.' },
+      { icon: '🔨', name: 'Obeng Ketok (Impact)', tag: 'HEAVY DUTY', torque: 'Manual Strike', desc: 'Membuka baut sekrup yang macet atau berkarat pada blok mesin tanpa membuat kepala sekrup selek.' },
+      { icon: '⏲️', name: 'Compression Tester', tag: 'DIAGNOSTIC', torque: '0 - 20 Bar', desc: 'Mengukur tekanan kompresi ruang bakar melalui lubang busi untuk mendeteksi ring piston lemah atau klep bocor.' }
+    ];
+
+    const toolsGrid = document.getElementById('toolsGrid');
+    garageTools.forEach((t, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'garage-card tactile-btn p-4 rounded-xl text-left flex flex-col gap-1.5';
+      btn.innerHTML = `
+        <span class="text-2xl">${t.icon}</span>
+        <span class="font-display font-bold text-sm">${t.name}</span>
+        <span class="font-mono text-[10px] opacity-60">${t.tag}</span>
+      `;
+      btn.onclick = () => {
+        document.getElementById('toolSpecTag').textContent = t.tag;
+        document.getElementById('toolTitle').textContent = t.name;
+        document.getElementById('toolDesc').textContent = t.desc;
+        document.getElementById('toolTorque').textContent = 'Spek: ' + t.torque;
+      };
+      toolsGrid.appendChild(btn);
+    });
+
+    // ==========================================
+    // 6. KALKULATOR MESIN, CVT & MIL
+    // ==========================================
+    function calcEngineCC() {
+      const bore = parseFloat(document.getElementById('inpBore').value) || 0;
+      const stroke = parseFloat(document.getElementById('inpStroke').value) || 0;
+      const chamber = parseFloat(document.getElementById('inpChamber').value) || 1;
+      if (bore <= 0 || stroke <= 0) return;
+
+      const cc = 0.7854 * (bore * bore) * stroke / 1000;
+      const cr = (cc + chamber) / chamber;
+      let bbm = 'Pertalite (RON 90)';
+      if (cr >= 11.5) bbm = 'Pertamax Turbo (RON 98)';
+      else if (cr >= 10.0) bbm = 'Pertamax (RON 92)';
+
+      document.getElementById('ccResult').innerHTML = `
+        <div>Kapasitas: <strong class="text-amber-400">${cc.toFixed(2)} cc</strong></div>
+        <div>Rasio Kompresi: <strong class="text-emerald-400">${cr.toFixed(2)} : 1</strong> (${bbm})</div>
+      `;
+    }
+
+    function calcRollerCVT() {
+      const a = parseFloat(document.getElementById('inpRollerA').value) || 0;
+      const b = parseFloat(document.getElementById('inpRollerB').value) || 0;
+      const total = (a * 3) + (b * 3);
+      const avg = total / 6;
+      let karakter = 'Seimbang untuk harian & tanjakan.';
+      if (avg <= 9.5) karakter = 'Akselerasi bawah sangat enteng, cocok stop-and-go kota.';
+      else if (avg >= 12.5) karakter = 'Nafas atas panjang (top speed), putaran bawah lebih kalem.';
+
+      document.getElementById('rollerResult').innerHTML = `
+        <div>Total Berat: <strong>${total.toFixed(1)} gram</strong> (Rata-rata <strong>${avg.toFixed(1)}g</strong>)</div>
+        <div class="text-emerald-400">Karakter: ${karakter}</div>
+      `;
+    }
+
+    const milCodes = {
+      7: 'Kode 7 (Sensor EOT/ECT): Cek soket sensor suhu oli/radiator, pastikan tidak putus atau kendur.',
+      8: 'Kode 8 (Sensor TP): Throttle Position bermasalah. Periksa kabel gas & tegangan sensor di throttle body.',
+      12: 'Kode 12 (Injektor): Gangguan sirkuit injektor bahan bakar. Cek tahanan injektor (11-13 Ohm) & soket.',
+      21: 'Kode 21 (Sensor O2): Pembacaan gas buang di knalpot tidak terbaca. Cek kabel sensor O2 di leher knalpot.',
+      29: 'Kode 29 (IACV): Katup langsam otomatis macet/kotor. Bersihkan throttle body & reset ECM.',
+      52: 'Kode 52 (Sensor CKP): Sensor posisi kruk as kotor atau kabel tergesek. Bersihkan area magnet/spul.'
+    };
+
+    function simulateMIL(code) {
+      const lamp = document.getElementById('milLamp');
+      const status = document.getElementById('milStatusText');
+      const diag = document.getElementById('milDiagnosa');
+
+      lamp.classList.remove('mil-active');
+      void lamp.offsetWidth;
+      lamp.classList.add('mil-active');
+
+      status.innerHTML = `<span class="text-amber-400 font-bold">MENDETEKSI KODE ${code} KEDIPAN</span>`;
+      diag.textContent = milCodes[code] || 'Kode sensor standar PGM-FI.';
+    }
+
+    // ==========================================
+    // 7. JOBSHEET & PRAKTEK DATA
+    // ==========================================
+    const jobsData = [
+      {
+        code: 'JOB-01', cat: 'mesin', title: 'Tune-Up & Setel Celah Klep 4-Tak',
+        summary: 'Melakukan pemeriksaan celah katup masuk (IN) dan buang (EX) pada posisi Top Kompresi menggunakan Feeler Gauge.',
+        steps: [
+          'Lepas tutup magnet & tutup klep silinder.',
+          'Putar magnet berlawanan arah jarum jam hingga tanda T sejajar garis indeks (posisi Top Kompresi).',
+          'Ukur celah klep IN (0.10mm) dan EX (0.12mm) dengan feeler gauge.',
+          'Kencangkan mur pengunci dan cek ulang gerakan feeler gauge.'
+        ]
+      },
+      {
+        code: 'JOB-02', cat: 'cvt', title: 'Servis Besar CVT & Atasi Gredek',
+        summary: 'Pembongkaran komponen transmisi otomatis motor matic, pembersihan debu kampas ganda, dan pelumasan grease CVT.',
+        steps: [
+          'Buka baut cover CVT menggunakan Kunci T8 secara menyilang.',
+          'Tahan rumah roller dengan Tracker CVT lalu buka mur pengunci.',
+          'Cek keausan roller, slide piece, panjang v-belt, dan ketebalan kampas ganda.',
+          'Amplas halus permukaan kampas ganda dan beri grease khusus pada pin guide.'
+        ]
+      },
+      {
+        code: 'JOB-03', cat: 'listrik', title: 'Diagnosa & Reset Sistem Injeksi PGM-FI',
+        summary: 'Membaca sejarah kerusakan ECM melalui DLC Connector serta melakukan reset TP dan setting mode ketinggian.',
+        steps: [
+          'Pastikan kunci kontak OFF, lalu hubungkan DLC Short Connector pada soket merah.',
+          'Putar kontak ON dan hitung jumlah kedipan lampu MIL pada speedometer.',
+          'Lakukan prosedur penghapusan memori kerusakan (reset ECM).',
+          'Pastikan lampu MIL tidak lagi berkedip saat mesin dihidupkan.'
+        ]
+      },
+      {
+        code: 'JOB-04', cat: 'cvt', title: 'Overhaul Kaliper Rem Cakram & Bleeding',
+        summary: 'Penggantian kampas rem depan, pembersihan piston kaliper, serta pembuangan angin palsu pada minyak rem DOT 4.',
+        steps: [
+          'Lepas baut pengikat kaliper dan keluarkan kampas rem lama.',
+          'Bersihkan piston kaliper sebelum didorong masuk agar seal tidak sobek.',
+          'Pasang kampas baru dan isi minyak rem DOT 4 pada master silinder.',
+          'Lakukan bleeding pada nepel kaliper hingga tuas rem terasa padat.'
+        ]
+      },
+      {
+        code: 'JOB-05', cat: 'listrik', title: 'Pengecekan Sistem Pengisian & Aki',
+        summary: 'Mengukur tegangan pengisian kiprok (regulator/rectifier) pada putaran 5.000 RPM dengan multitester.',
+        steps: [
+          'Ukur tegangan awal aki dalam kondisi mesin mati (standar 12.4V - 12.8V).',
+          'Hidupkan mesin dan naikkan putaran ke 5.000 RPM.',
+          'Pastikan tegangan pengisian berada di rentang 13.5V - 14.8V DC.',
+          'Periksa tahanan kumparan spul pengisian.'
+        ]
+      },
+      {
+        code: 'JOB-06', cat: 'mesin', title: 'Pembersihan Throttle Body & Injektor',
+        summary: 'Membersihkan kerak karbon pada katup kupu-kupu throttle body menggunakan cairan injector cleaner.',
+        steps: [
+          'Lepas boks filter udara dan soket sensor pada throttle body.',
+          'Semprotkan cairan cleaner secara hati-hati tanpa mengenai lubang sensor MAP.',
+          'Keringkan dengan angin kompresor dan pasang kembali seluruh soket.',
+          'Lakukan reset TP agar putaran stasioner kembali stabil.'
+        ]
+      }
+    ];
+
+    function renderJobs(filter = 'all') {
+      const grid = document.getElementById('jobsGrid');
+      grid.innerHTML = '';
+      const filtered = filter === 'all' ? jobsData : jobsData.filter(j => j.cat === filter);
+
+      filtered.forEach(job => {
+        const card = document.createElement('div');
+        card.className = 'garage-card p-5 rounded-2xl flex flex-col justify-between gap-4';
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-amber-400 font-bold">${job.code}</span>
+              <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-white/10">${job.cat}</span>
+            </div>
+            <h3 class="font-display font-bold text-lg">${job.title}</h3>
+            <p class="text-xs opacity-75 leading-relaxed">${job.summary}</p>
+          </div>
+          <button onclick="openJobModal('${job.code}')" class="tactile-btn w-full py-2.5 rounded-xl bg-white/5 hover:bg-amber-500 hover:text-black border border-white/10 font-mono text-xs font-bold transition">
+            LIHAT SOP & LANGKAH KERJA →
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+    renderJobs();
+
+    function filterJobs(cat, btn) {
+      document.querySelectorAll('.job-filter-btn').forEach(b => {
+        b.className = 'job-filter-btn tactile-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-white/10';
+      });
+      btn.className = 'job-filter-btn tactile-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-amber-500 text-black font-bold';
+      renderJobs(cat);
+    }
+
+    function openJobModal(code) {
+      const job = jobsData.find(j => j.code === code);
+      if (!job) return;
+      document.getElementById('modalJobCode').textContent = job.code + ' • SMKN 10 SEMARANG';
+      document.getElementById('modalJobTitle').textContent = job.title;
+      document.getElementById('modalJobSummary').textContent = job.summary;
+      const ul = document.getElementById('modalJobSteps');
+      ul.innerHTML = job.steps.map(s => `<li>${s}</li>`).join('');
+      document.getElementById('jobModal').classList.remove('hidden');
+      document.getElementById('jobModal').classList.add('flex');
+    }
+
+    function closeJobModal() {
+      document.getElementById('jobModal').classList.add('hidden');
+      document.getElementById('jobModal').classList.remove('flex');
+    }
+
+    // ==========================================
+    // 8. SECURITY PIN & ANTI-SPAM FORM
+    // ==========================================
+    function openPinModal() {
+      document.getElementById('pinModal').classList.remove('hidden');
+      document.getElementById('pinModal').classList.add('flex');
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.add('hidden');
+      document.getElementById('pinModal').classList.remove('flex');
+    }
+
+    function verifyPin() {
+      const val = document.getElementById('pinInput').value.trim();
+      const err = document.getElementById('pinError');
+      const note = document.getElementById('secretGarageNote');
+      if (val === '1010') {
+        err.classList.add('hidden');
+        note.classList.remove('hidden');
+        document.getElementById('lockBadge').textContent = '🔓';
+        document.getElementById('lockText').textContent = 'Mode Mekanik';
+        showToast('🔓 Akses Mekanik Izzam terbuka!');
+      } else {
+        err.classList.remove('hidden');
+        note.classList.add('hidden');
+      }
+    }
+
+    // Dynamic Automotive Captcha
+    const captchas = [
+      { q: 'Berapa jumlah langkah kerja pada mesin 4-Tak?', a: 4 },
+      { q: 'Berapa jumlah butir roller di dalam rumah roller CVT matic standar?', a: 6 },
+      { q: 'Berapa voltase normal aki motor dalam kondisi sehat (angka bulat)?', a: 12 }
+    ];
+    const activeCaptcha = captchas[Math.floor(Math.random() * captchas.length)];
+    document.getElementById('captchaQuestion').textContent = activeCaptcha.q;
+
+    let lastSubmitTime = 0;
+
+    function sanitizeText(str) {
+      return str.replace(/[<>/"'&]/g, '');
+    }
+
+    function submitGarageTicket(e) {
+      e.preventDefault();
+      const fb = document.getElementById('ticketFeedback');
+      const now = Date.now();
+
+      if (now - lastSubmitTime < 15000) {
+        const sisa = Math.ceil((15000 - (now - lastSubmitTime)) / 1000);
+        fb.className = 'p-3 rounded-xl font-mono text-xs bg-red-500/20 text-red-400 border border-red-500/30';
+        fb.textContent = `⏳ Anti-Spam aktif! Tunggu ${sisa} detik lagi sebelum mengirim ulang.`;
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      const ans = parseInt(document.getElementById('captchaAnswer').value, 10);
+      if (ans !== activeCaptcha.a) {
+        fb.className = 'p-3 rounded-xl font-mono text-xs bg-red-500/20 text-red-400 border border-red-500/30';
+        fb.textContent = '❌ Jawaban verifikasi otomotif salah! Coba cek lagi.';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      const cleanName = sanitizeText(document.getElementById('senderName').value.trim());
+      const cleanBike = sanitizeText(document.getElementById('bikeType').value.trim());
+      lastSubmitTime = now;
+
+      fb.className = 'p-3 rounded-xl font-mono text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+      fb.innerHTML = `✅ Tiket Bengkel diterima dari <strong>${cleanName}</strong> (${cleanBike}). Terima kasih sudah mampir ke garasi virtual Izzam!`;
+      fb.classList.remove('hidden');
+      document.getElementById('ticketForm').reset();
+      showToast('✅ Tiket konsultasi berhasil tercatat!');
+    }
+  </script>
+</body>
+</html>
